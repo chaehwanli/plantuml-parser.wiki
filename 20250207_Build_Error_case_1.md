@@ -1,3 +1,19 @@
+## soluiton
+C:\GitHubRepo\plantuml_parser\plantuml-parser\build.gradle
+
+repositories {
+    mavenCentral()
+// Added
+    maven { 
+        url "https://plugins.gradle.org/m2/org/jetbrains/"  // 올바른 URL로 변경하세요.
+    }
+//
+}
+
+
+## Error Msg
+
+
 ``` bash
 ./gradlew.bat build
 
