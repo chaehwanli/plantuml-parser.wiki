@@ -1,4 +1,5 @@
-``` puml
+```plantuml
+
 @startuml
 class com.shuzijun.plantumlparser.core.PUmlClass {
 + String getPackageName()
@@ -71,4 +72,5 @@ class com.shuzijun.plantumlparser.core.ParserProgram {
 
 com.github.javaparser.ast.visitor.VoidVisitorAdapter <|-- com.shuzijun.plantumlparser.core.ClassVoidVisitor
 @enduml
+
 ```
