@@ -1,3 +1,4 @@
+``` 
 my-vscode-extension/
 │── .vscode/            # VS Code 설정 파일 (디버깅 관련)
 │── src/                # 확장 코드 (TypeScript)
@@ -9,3 +10,5 @@ my-vscode-extension/
 │── README.md           # 확장에 대한 설명 (마켓플레이스용)
 │── CHANGELOG.md        # 업데이트 기록
 │── vsc-extension-quickstart.md  # 기본 가이드 문서
+
+```
