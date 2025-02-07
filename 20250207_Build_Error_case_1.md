@@ -10,7 +10,7 @@ repositories {
     }
 //
 }
-``
+```
 => 이건 실패
 
 ## 임시 처방
@@ -18,8 +18,8 @@ settings.gradle 에서 plantuml-parser-plugin 을 우선 disable
 
 ``` gradle
 //include 'plantuml-parser-plugin'
-
 ```
+
 ## Error Msg
 
 
