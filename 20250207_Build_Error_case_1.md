@@ -1,6 +1,7 @@
 ## soluiton
 C:\GitHubRepo\plantuml_parser\plantuml-parser\build.gradle
 
+``` gradle
 repositories {
     mavenCentral()
 // Added
@@ -9,6 +10,7 @@ repositories {
     }
 //
 }
+```
 
 
 ## Error Msg
