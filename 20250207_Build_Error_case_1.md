@@ -33,6 +33,7 @@ plugins {
 // ... existing code ...
 
 intellij {
+    pluginName.set('plantuml-parser') 
     version.set('2020.1')  // 새로운 문법으로 변경
     type.set('IU')         // 새로운 문법으로 변경
     downloadSources = false
