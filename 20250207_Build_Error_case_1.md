@@ -20,6 +20,38 @@ settings.gradle 에서 plantuml-parser-plugin 을 우선 disable
 //include 'plantuml-parser-plugin'
 ```
 
+## 빌드에러 수정
+에러 메시지를 보니 IntelliJ 플러그인 관련 의존성을 찾지 못하는 문제네요. 이는 Gradle IntelliJ 플러그인 버전과 관련된 문제입니다.
+다음과 같이 plantuml-parser-plugin/build.gradle 파일을 수정해보세요:
+
+``` gradle
+plugins {
+    id 'java'
+    id 'org.jetbrains.intellij' version '1.13.3'  // 플러그인 버전 업데이트
+}
+
+// ... existing code ...
+
+intellij {
+    version.set('2020.1')  // 새로운 문법으로 변경
+    type.set('IU')         // 새로운 문법으로 변경
+    downloadSources = false
+    updateSinceUntilBuild = false
+    plugins.set(['org.jetbrains.kotlin'])  // 새로운 문법으로 변경
+}
+
+// ... existing code ...
+```
+주요 변경사항:
+IntelliJ Gradle 플러그인 버전을 최신 안정 버전으로 업데이트
+intellij 블록의 설정을 새로운 DSL 문법으로 변경
+이렇게 수정한 후 다시 빌드를 시도해보세요:
+``` bash
+./gradlew clean
+./gradlew build
+```
+이 변경사항으로 의존성 문제가 해결될 것입니다. 만약 다른 에러가 발생한다면 알려주시기 바랍니다.
+
 ## Error Msg
 
 
