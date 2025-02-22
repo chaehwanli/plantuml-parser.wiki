@@ -23,7 +23,7 @@ targetCompatibility = 1.8
 1. \plantuml-parser\plantuml-parser-plugin\src\main\resources\META-INF\plugin.xml 의 since-build 부분
 ``` xml
 
-    <idea-version since-build="223.*"/>
+    <idea-version since-build="223"/>
 
 ```
 
