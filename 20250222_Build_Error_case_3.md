@@ -50,7 +50,7 @@ plantuml-parser-plugin 에서 정의한 since-build 가 '163.0' 이고 이건 jd
         <!-- Add your extensions here -->
     </extensions>
 
-    <idea-version since-build="203.0"/>
+    <idea-version since-build="163.0"/>
 
     <actions>
         <action class="com.shuzijun.plantumlparser.plugin.action.ParserProgramAction" id="parserProgramAction"
