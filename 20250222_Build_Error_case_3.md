@@ -1,3 +1,83 @@
+plantuml-parser-plugin 에서 정의한 since-build 가 '163.0' 이고 이건 jdk 8 을 요구하는 old 버전임
+
+\plantuml-parser\plantuml-parser-plugin\src\main\resources\META-INF\plugin.xml
+
+``` xml
+<idea-plugin>
+    <id>plantuml-parser</id>
+    <name>PlantUML Parser</name>
+    <version>0.0.2</version>
+    <vendor email="shuzijun0109@gmail.com" url="https://github.com/shuzijun/plantuml-parser">shuzijun</vendor>
+
+    <description><![CDATA[
+        <div>
+          <p>Convert the Java(or kotlin) source code to Plantuml.</p>
+        </div>
+        <br>
+        <div>
+          <p>This plug-in can convert java source code into plantuml syntax, and can be displayed with the help of <a href="https://plugins.jetbrains.com/plugin/7017-plantuml-integration">PlantUML integration</a> or <a href="https://plugins.jetbrains.com/plugin/7793-markdown">markdown</a>.This will greatly save your time to write puml.</p>
+        </div>
+        <br>
+        <div>
+          <p>Select the java file or folder to be parsed in the project, right-click and select "Plantuml Parser", fill in the output file name (you can see the complete path in the dialog box) and configure other options, and click "generate" to complete.</p>
+        </div>
+        <br>
+        <div>
+          <p>If you have any questions or suggestions, you can talk to <a href="https://github.com/shuzijun/plantuml-parser">plantuml-parser</a></p>
+        </div>
+        <br>
+        <p>You can refer to the gif below to start your use.</p>
+        <p>
+			<img src="https://raw.githubusercontent.com/shuzijun/plantuml-parser/master/doc/demo.gif" alt="demo" />
+		</p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+            <li>
+            1.support kotlin
+            </li>
+        ]]>
+    </change-notes>
+
+    <!-- please see https://www.jetbrains.org/intellij/sdk/docs/basics/getting_started/plugin_compatibility.html
+         on how to target different products -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends optional="true"
+             config-file="plantuml-parser-withKotlin.xml">org.jetbrains.kotlin</depends>
+
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Add your extensions here -->
+    </extensions>
+
+    <idea-version since-build="203.0"/>
+
+    <actions>
+        <action class="com.shuzijun.plantumlparser.plugin.action.ParserProgramAction" id="parserProgramAction"
+                text="PlantUML Parser" description="Generate PumL through the original code">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
+```
+
+
+***
+
+``` bash
+C:\GitHubRepo\ch_plantuml_parser_test\plantuml-parser>gradlew.bat build
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+
+> Task :plantuml-parser-plugin:verifyPluginConfiguration
+[gradle-intellij-plugin :plantuml-parser-plugin plantuml-parser-plugin:plantuml-parser-plugin:verifyPluginConfiguration] The following plugin configuration issues were found:
+- The 'since-build' property is lower than the target IntelliJ Platform major version: 163.0 < 201.
+- The Java configuration specifies targetCompatibility=11 but since-build='163.0' property requires targetCompatibility=1.8.
+- The Java configuration specifies targetCompatibility=11 but IntelliJ Platform 2020.1 requires targetCompatibility=1.8.
+See: https://jb.gg/intellij-platform-versions
+```
+
+***
+
 build error while building 
 
 Execution failed for task ':plantuml-parser-plugin:buildSearchableOptions'.
