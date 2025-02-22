@@ -1,3 +1,28 @@
+***
+수정 point
+1. \plantuml-parser\plantuml-parser-plugin\src\main\resources\META-INF\plugin.xml 의 since-build 부분
+163.0 -> 223.*
+2. \plantuml-parser\plantuml-parser-plugin\gradle.build
+intellij {
+    pluginName.set('plantuml-parser') 
+    version.set('2022.3')
+    type.set('IU')
+    downloadSources = false
+    updateSinceUntilBuild = false
+    plugins.set(['org.jetbrains.kotlin'])
+}
+
+
+***
+[build number range](https://plugins.jetbrains.com/docs/intellij/build-number-ranges.html#earlier-versions)
+
+![image](https://github.com/user-attachments/assets/d97a2a61-3506-45b0-8e75-7a1441cb1b57)
+
+이것대로면 JDK 11 이면 최소 203.*
+그런데, kotlin 이 JDK 17 이니까 223.* 는 되어야 하는게 아닐까?
+
+***
+
 JDK 11을 사용하고 있으니, 여기에 맞는 203.0 으로 build test 해봄
 
 ``` bash
