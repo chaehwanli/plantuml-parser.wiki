@@ -1,8 +1,14 @@
 ***
 수정 point
 1. \plantuml-parser\plantuml-parser-plugin\src\main\resources\META-INF\plugin.xml 의 since-build 부분
-163.0 -> 223.*
+``` xml
+
+    <idea-version since-build="223.*"/>
+
+```
+
 2. \plantuml-parser\plantuml-parser-plugin\gradle.build
+``` gradle
 intellij {
     pluginName.set('plantuml-parser') 
     version.set('2022.3')
@@ -11,6 +17,7 @@ intellij {
     updateSinceUntilBuild = false
     plugins.set(['org.jetbrains.kotlin'])
 }
+```
 
 
 ***
