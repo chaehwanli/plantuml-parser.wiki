@@ -1,4 +1,24 @@
 ***
+warning 이 발생한다
+
+``` bash
+> Task :plantuml-parser-plugin:verifyPluginConfiguration
+[gradle-intellij-plugin :plantuml-parser-plugin plantuml-parser-plugin:plantuml-parser-plugin:verifyPluginConfiguration] The following plugin configuration issues were found:
+- The Java configuration specifies targetCompatibility=21 but since-build='223.*' property requires targetCompatibility=17.
+- The Java configuration specifies targetCompatibility=21 but IntelliJ Platform 2022.3 requires targetCompatibility=17.
+See: https://jb.gg/intellij-platform-versions
+
+```
+
+targetCompatibility 는 build.gradle에서 아래와 같이 설정되어 있는데...
+``` gradle
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+```
+
+
+***
 수정 point
 1. \plantuml-parser\plantuml-parser-plugin\src\main\resources\META-INF\plugin.xml 의 since-build 부분
 ``` xml
