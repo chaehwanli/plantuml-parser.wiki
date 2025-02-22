@@ -1,3 +1,128 @@
+JDK 11을 사용하고 있으니, 여기에 맞는 203.0 으로 build test 해봄
+
+``` bash
+C:\GitHubRepo\ch_plantuml_parser_test\plantuml-parser>gradlew.bat build                                       
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8                                  
+
+> Task :plantuml-parser-plugin:patchPluginXml
+[gradle-intellij-plugin :plantuml-parser-plugin plantuml-parser-plugin:plantuml-parser-plugin:patchPluginXml] Patching plugin.xml: value of 'version[0.0.2]' tag will be set to '0.0.9'
+
+> Task :plantuml-parser-plugin:verifyPluginConfiguration
+[gradle-intellij-plugin :plantuml-parser-plugin plantuml-parser-plugin:plantuml-parser-plugin:verifyPluginConfiguration] The following plugin configuration issues were found:
+- The Java configuration specifies targetCompatibility=11 but IntelliJ Platform 2020.1 requires targetCompatibility=1.8.
+See: https://jb.gg/intellij-platform-versions
+
+> Task :plantuml-parser-plugin:buildSearchableOptions
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+OpenJDK 64-Bit Server VM warning: Option UseConcMarkSweepGC was deprecated in version 9.0 and will likely be removed in a future release.
+2025-02-22 11:34:46,924 [   2236]  ERROR - llij.ide.plugins.PluginManager - Problems found loading plugins:
+  The PlantUML Parser (id=plantuml-parser, path=C:\GitHubRepo\ch_plantuml_parser_test\plantuml-parser\plantuml-parser-plugin\build\idea-sandbox\plugins\plantuml-parser, version=0.0.9) plugin is incompatible (reason: since build 203.0 > IU-201.6668.121, target build range is 203.0 to *.*)
+java.lang.Throwable: Problems found loading plugins:
+  The PlantUML Parser (id=plantuml-parser, path=C:\GitHubRepo\ch_plantuml_parser_test\plantuml-parser\plantuml-parser-plugin\build\idea-sandbox\plugins\plantuml-parser, version=0.0.9) plugin is incompatible (reason: since build 203.0 > IU-201.6668.121, target build range is 203.0 to *.*)
+        at com.intellij.openapi.diagnostic.Logger.error(Logger.java:146)
+        at com.intellij.ide.plugins.PluginManagerCore.prepareLoadingPluginsErrorMessage(PluginManagerCore.java:694)
+        at com.intellij.ide.plugins.PluginManagerCore.prepareLoadingPluginsErrorMessage(PluginManagerCore.java:1069)
+        at com.intellij.ide.plugins.PluginManagerCore.initializePlugins(PluginManagerCore.java:1617)
+        at com.intellij.ide.plugins.PluginManagerCore.loadAndInitializePlugins(PluginManagerCore.java:1843)   
+        at com.intellij.ide.plugins.PluginManagerCore.lambda$initPlugins$6(PluginManagerCore.java:1264)       
+        at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:642)      
+        at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+        at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1705)      
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:834)
+2025-02-22 11:34:46,931 [   2243]  ERROR - llij.ide.plugins.PluginManager - IntelliJ IDEA 2020.1  Build #IU-201.6668.121
+2025-02-22 11:34:46,932 [   2244]  ERROR - llij.ide.plugins.PluginManager - JDK: 11.0.6; VM: OpenJDK 64-Bit Server VM; Vendor: JetBrains s.r.o
+2025-02-22 11:34:46,932 [   2244]  ERROR - llij.ide.plugins.PluginManager - OS: Windows 10
+Starting searchable options index builder
+2025-02-22 11:34:49,261 [   4573]   WARN - ConfigurableExtensionPointUtil - ignore deprecated groupId: language for id: preferences.language.Kotlin.scripting 
+2025-02-22 11:34:52,580 [   7892]   WARN - Container.ComponentManagerImpl - Do not use constructor injection (requestorClass=com.android.tools.idea.sdk.AndroidSdks) 
+Searchable options index builder completed
+2025-02-22 11:35:10,973 [  26285]  ERROR - tellij.openapi.util.ObjectTree - Already shutdown                  
+java.util.concurrent.RejectedExecutionException: Already shutdown
+        at com.intellij.util.concurrency.BoundedTaskExecutor.execute(BoundedTaskExecutor.java:133)
+        at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:118)    
+        at com.intellij.openapi.vfs.impl.local.FileWatcher.setWatchRoots(FileWatcher.java:165)
+        at com.intellij.openapi.vfs.impl.local.WatchRootsManager.updateFileWatcher(WatchRootsManager.java:151)
+        at com.intellij.openapi.vfs.impl.local.WatchRootsManager.replaceWatchedRoots(WatchRootsManager.java:75)
+        at com.intellij.openapi.vfs.impl.local.LocalFileSystemImpl.replaceWatchedRoots(LocalFileSystemImpl.java:135)
+        at com.intellij.openapi.vfs.LocalFileSystem.removeWatchedRoots(LocalFileSystem.java:91)
+        at com.intellij.compiler.CompilerManagerImpl.lambda$new$0(CompilerManagerImpl.java:103)
+        at com.intellij.openapi.util.ObjectNode.lambda$execute$0(ObjectNode.java:111)
+        at com.intellij.openapi.util.ObjectTree.executeActionWithRecursiveGuard(ObjectTree.java:184)
+        at com.intellij.openapi.util.ObjectNode.execute(ObjectNode.java:71)
+        at com.intellij.openapi.util.ObjectNode.lambda$execute$0(ObjectNode.java:95)
+        at com.intellij.openapi.util.ObjectTree.executeActionWithRecursiveGuard(ObjectTree.java:184)
+        at com.intellij.openapi.util.ObjectNode.execute(ObjectNode.java:71)
+        at com.intellij.openapi.util.ObjectTree.executeAll(ObjectTree.java:134)
+        at com.intellij.openapi.util.Disposer.dispose(Disposer.java:116)
+        at com.intellij.openapi.util.Disposer.dispose(Disposer.java:106)
+        at com.intellij.openapi.project.impl.ProjectManagerImpl.dispose(ProjectManagerImpl.java:168)
+        at com.intellij.openapi.util.ObjectNode.lambda$execute$0(ObjectNode.java:111)
+        at com.intellij.openapi.util.ObjectTree.executeActionWithRecursiveGuard(ObjectTree.java:184)
+        at com.intellij.openapi.util.ObjectNode.execute(ObjectNode.java:71)
+        at com.intellij.openapi.util.ObjectNode.lambda$execute$0(ObjectNode.java:95)
+        at com.intellij.openapi.util.ObjectTree.executeActionWithRecursiveGuard(ObjectTree.java:184)
+        at com.intellij.openapi.util.ObjectNode.execute(ObjectNode.java:71)
+        at com.intellij.openapi.util.ObjectTree.executeAll(ObjectTree.java:134)
+        at com.intellij.openapi.util.Disposer.dispose(Disposer.java:116)
+        at com.intellij.openapi.util.Disposer.dispose(Disposer.java:106)
+        at com.intellij.serviceContainer.ComponentManagerImpl.dispose(ComponentManagerImpl.kt:846)
+        at com.intellij.openapi.application.impl.ApplicationImpl.dispose(ApplicationImpl.java:350)
+        at com.intellij.openapi.util.ObjectNode.lambda$execute$0(ObjectNode.java:111)
+        at com.intellij.openapi.util.ObjectTree.executeActionWithRecursiveGuard(ObjectTree.java:184)
+        at com.intellij.openapi.util.ObjectNode.execute(ObjectNode.java:71)
+        at com.intellij.openapi.util.ObjectTree.executeAll(ObjectTree.java:134)
+        at com.intellij.openapi.util.Disposer.dispose(Disposer.java:116)
+        at com.intellij.openapi.util.Disposer.dispose(Disposer.java:106)
+        at com.intellij.openapi.application.impl.ApplicationImpl.lambda$disposeContainer$3(ApplicationImpl.java:181)
+        at com.intellij.openapi.application.impl.ApplicationImpl.runWriteAction(ApplicationImpl.java:976)
+        at com.intellij.openapi.application.impl.ApplicationImpl.disposeContainer(ApplicationImpl.java:179)   
+        at com.intellij.openapi.application.impl.ApplicationImpl.disposeSelf(ApplicationImpl.java:200)        
+        at com.intellij.openapi.application.impl.ApplicationImpl.doExit(ApplicationImpl.java:621)
+        at com.intellij.openapi.application.impl.ApplicationImpl.exit(ApplicationImpl.java:589)
+        at com.intellij.openapi.application.impl.ApplicationImpl.exit(ApplicationImpl.java:578)
+        at com.intellij.ide.ui.search.TraverseUIStarter.main(TraverseUIStarter.java:81)
+        at com.intellij.openapi.application.ApplicationStarter.main(ApplicationStarter.java:62)
+        at com.intellij.idea.ApplicationLoader$startApp$8$1$1.run(ApplicationLoader.kt:228)
+        at com.intellij.openapi.application.TransactionGuardImpl.performUserActivity(TransactionGuardImpl.java:94)
+        at com.intellij.idea.ApplicationLoader$startApp$8$1.run(ApplicationLoader.kt:227)
+        at com.intellij.openapi.application.TransactionGuardImpl$2.run(TransactionGuardImpl.java:201)
+        at com.intellij.openapi.application.impl.ApplicationImpl.runIntendedWriteActionOnCurrentThread(ApplicationImpl.java:831)
+        at com.intellij.openapi.application.impl.ApplicationImpl.lambda$invokeLater$4(ApplicationImpl.java:310)
+        at com.intellij.openapi.application.impl.FlushQueue.doRun(FlushQueue.java:80)
+        at com.intellij.openapi.application.impl.FlushQueue.runNextEvent(FlushQueue.java:128)
+        at com.intellij.openapi.application.impl.FlushQueue.flushNow(FlushQueue.java:46)
+        at com.intellij.openapi.application.impl.FlushQueue$FlushNow.run(FlushQueue.java:184)
+        at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:313)
+        at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:776)
+        at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:727)
+        at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:721)
+        at java.base/java.security.AccessController.doPrivileged(Native Method)
+        at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:85)
+        at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:746)
+        at com.intellij.ide.IdeEventQueue.defaultDispatchEvent(IdeEventQueue.java:974)
+        at com.intellij.ide.IdeEventQueue._dispatchEvent(IdeEventQueue.java:847)
+        at com.intellij.ide.IdeEventQueue.lambda$null$8(IdeEventQueue.java:449)
+        at com.intellij.openapi.progress.impl.CoreProgressManager.computePrioritized(CoreProgressManager.java:739)
+        at com.intellij.ide.IdeEventQueue.lambda$dispatchEvent$9(IdeEventQueue.java:448)
+        at com.intellij.openapi.application.impl.ApplicationImpl.runIntendedWriteActionOnCurrentThread(ApplicationImpl.java:831)
+        at com.intellij.ide.IdeEventQueue.dispatchEvent(IdeEventQueue.java:496)
+        at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)     
+        at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)        
+        at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)     
+        at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+        at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+        at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+2025-02-22 11:35:10,973 [  26285]  ERROR - tellij.openapi.util.ObjectTree - IntelliJ IDEA 2020.1  Build #IU-201.6668.121
+2025-02-22 11:35:10,973 [  26285]  ERROR - tellij.openapi.util.ObjectTree - JDK: 11.0.6; VM: OpenJDK 64-Bit Server VM; Vendor: JetBrains s.r.o
+2025-02-22 11:35:10,973 [  26285]  ERROR - tellij.openapi.util.ObjectTree - OS: Windows 10
+
+BUILD SUCCESSFUL in 35s
+23 actionable tasks: 11 executed, 12 up-to-date
+```
+***
+
 plantuml-parser-plugin 에서 정의한 since-build 가 '163.0' 이고 이건 jdk 8 을 요구하는 old 버전임
 
 \plantuml-parser\plantuml-parser-plugin\src\main\resources\META-INF\plugin.xml
