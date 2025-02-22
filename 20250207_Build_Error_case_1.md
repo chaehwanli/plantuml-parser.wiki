@@ -53,6 +53,8 @@ intellij 블록의 설정을 새로운 DSL 문법으로 변경
 ```
 이 변경사항으로 의존성 문제가 해결될 것입니다. 만약 다른 에러가 발생한다면 알려주시기 바랍니다.
 
+[github issue](https://github.com/shuzijun/plantuml-parser/issues/32)
+
 ## Error Msg
 
 
